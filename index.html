@@ -1,3 +1,63 @@
+<!-- CONEXIÓN CON SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<section id="jarvis-login" style="
+  max-width:400px;
+  margin:40px auto;
+  padding:25px;
+  background:#07182b;
+  border:1px solid #00cfff;
+  border-radius:15px;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+">
+  <h2>J.A.R.V.I.S.</h2>
+  <p>Acceso al asistente</p>
+
+  <input id="email" type="email" placeholder="Tu correo electrónico"
+    style="width:90%;padding:12px;margin:8px 0;">
+
+  <input id="password" type="password" placeholder="Tu contraseña"
+    style="width:90%;padding:12px;margin:8px 0;">
+
+  <button onclick="registerUser()">Crear cuenta</button>
+  <button onclick="loginUser()">Iniciar sesión</button>
+
+  <p id="message"></p>
+</section>
+
+<script>
+const SUPABASE_URL = "PEGA_AQUI_TU_PROJECT_URL";
+const SUPABASE_KEY = "PEGA_AQUI_TU_PUBLISHABLE_KEY";
+
+const jarvis = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function registerUser() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  const { error } = await jarvis.auth.signUp({ email, password });
+
+  document.getElementById("message").textContent =
+    error ? error.message : "¡Cuenta creada! Revisa tu correo.";
+}
+
+async function loginUser() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  const { error } = await jarvis.auth.signInWithPassword({
+    email, password
+  });
+
+  document.getElementById("message").textContent =
+    error ? error.message : "¡Has iniciado sesión!";
+}
+</script>
 <!DOCTYPE html>
 <html lang="es">
 <head>

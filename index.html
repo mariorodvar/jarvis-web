@@ -1,137 +1,266 @@
-<!-- CONEXIÓN CON SUPABASE -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<section id="jarvis-login" style="
-  max-width:400px;
-  margin:40px auto;
-  padding:25px;
-  background:#07182b;
-  border:1px solid #00cfff;
-  border-radius:15px;
-  color:white;
-  font-family:Arial;
-  text-align:center;
-">
-  <h2>J.A.R.V.I.S.</h2>
-  <p>Acceso al asistente</p>
-
-  <input id="email" type="email" placeholder="Tu correo electrónico"
-    style="width:90%;padding:12px;margin:8px 0;">
-
-  <input id="password" type="password" placeholder="Tu contraseña"
-    style="width:90%;padding:12px;margin:8px 0;">
-
-  <button onclick="registerUser()">Crear cuenta</button>
-  <button onclick="loginUser()">Iniciar sesión</button>
-
-  <p id="message"></p>
-</section>
-
-<script>
-const SUPABASE_URL = "PEGA_AQUI_TU_PROJECT_URL";
-const SUPABASE_KEY = "PEGA_AQUI_TU_PUBLISHABLE_KEY";
-
-const jarvis = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-async function registerUser() {
-  const email = document.getElementById("email").value;
-  const password = document.getElementById("password").value;
-
-  const { error } = await jarvis.auth.signUp({ email, password });
-
-  document.getElementById("message").textContent =
-    error ? error.message : "¡Cuenta creada! Revisa tu correo.";
-}
-
-async function loginUser() {
-  const email = document.getElementById("email").value;
-  const password = document.getElementById("password").value;
-
-  const { error } = await jarvis.auth.signInWithPassword({
-    email, password
-  });
-
-  document.getElementById("message").textContent =
-    error ? error.message : "¡Has iniciado sesión!";
-}
-</script>
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>J.A.R.V.I.S. | Asistente personal</title>
+<title>J.A.R.V.I.S.</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#050d1b;color:#eaf7ff;font-family:Arial,sans-serif}
-.app{display:flex;min-height:100vh}
-aside{width:245px;background:#09172a;border-right:1px solid #163653;padding:25px 18px}
-.logo{color:#39d9ff;font-size:23px;letter-spacing:4px;font-weight:bold}
-.sub{color:#718ca5;font-size:11px;margin-top:8px}
-.new{margin-top:35px;width:100%;padding:13px;background:#10304b;border:1px solid #167ba5;border-radius:9px;color:white;cursor:pointer}
-nav{margin-top:30px}
-nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#a8bfd3;padding:14px 10px;border-radius:8px;cursor:pointer}
-nav button:hover,.new:hover{background:#123553}
-main{flex:1;padding:30px;display:flex;flex-direction:column;min-width:0}
-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #17334d;padding-bottom:20px}
-.status{color:#54e6b2;font-size:12px}
-.center{margin:auto;width:min(680px,100%);text-align:center}
-.orb{width:115px;height:115px;border:2px solid #28c9ff;border-radius:50%;margin:0 auto 28px;box-shadow:0 0 35px #087cb888,inset 0 0 25px #087cb866;display:grid;place-items:center;color:#55dcff;font-size:35px}
-h1{font-size:30px;letter-spacing:5px;color:#42d7ff}
-.description{color:#91a9bf;line-height:1.7}
-.chat{display:flex;gap:10px;margin-top:35px}
-input{flex:1;min-width:0;background:#0b1c30;border:1px solid #24506d;border-radius:10px;padding:16px;color:white;outline:none}
-.send{background:#087da9;border:0;border-radius:10px;color:white;padding:0 22px;cursor:pointer}
-#answer{margin-top:25px;text-align:left;color:#c5d9e8;line-height:1.6}
-footer{color:#536e85;text-align:center;font-size:11px;margin-top:30px}
-@media(max-width:650px){aside{width:75px;padding:20px 8px}.logo{font-size:12px;letter-spacing:1px}aside .sub,nav button span,.new span{display:none}main{padding:18px}}
+body{
+ margin:0;background:#050b16;color:#fff;
+ font-family:Arial,sans-serif;min-height:100vh;
+}
+button,input{font:inherit}
+button{
+ cursor:pointer;border:1px solid #00cfff;
+ background:#06304a;color:white;padding:12px 18px;
+ border-radius:8px;
+}
+button:hover{background:#075071}
+input{
+ width:100%;padding:13px;margin:8px 0;
+ background:#101e30;color:white;
+ border:1px solid #176080;border-radius:8px;
+}
+#login{
+ width:min(420px,90%);margin:9vh auto;padding:30px;
+ background:#0b1728;border:1px solid #00bfff;
+ border-radius:16px;text-align:center;
+ box-shadow:0 0 30px #003d60;
+}
+h1{color:#00cfff;letter-spacing:5px}
+.small{color:#9bb4c9;font-size:13px}
+#app{display:none;min-height:100vh}
+.sidebar{
+ position:fixed;left:0;top:0;bottom:0;width:230px;
+ padding:25px 15px;background:#081525;
+ border-right:1px solid #123b55;
+}
+.sidebar h2{color:#00cfff;text-align:center}
+.sidebar button{width:100%;margin:7px 0;text-align:left}
+main{margin-left:230px;padding:35px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.panel{
+ background:#0b192b;border:1px solid #17425c;
+ border-radius:14px;padding:22px;margin-top:22px;
+}
+#chat{height:45vh;overflow:auto;padding:12px}
+.message{padding:12px;margin:10px 0;border-radius:10px}
+.user{background:#064466;text-align:right}
+.jarvis{background:#14263a}
+#messageForm{display:flex;gap:8px}
+#messageForm input{flex:1}
+#notice{color:#8edfff;min-height:22px}
+@media(max-width:700px){
+ .sidebar{position:relative;width:100%;bottom:auto}
+ main{margin:0;padding:18px}
+ .sidebar button{width:auto}
+}
 </style>
 </head>
+
 <body>
-<div class="app">
-<aside>
-<div class="logo">J.A.R.V.I.S.</div>
-<div class="sub">PERSONAL AI SYSTEM</div>
-<button class="new" onclick="newChat()">＋ <span>Nueva conversación</span></button>
-<nav>
-<button onclick="newChat">⌂ <span>Inicio</span></button>
-<button onclick="showInfo('Tu historial aparecerá aquí cuando conectemos la base de datos.')">◷ <span>Historial</span></button>
-<button onclick="showInfo('Las conexiones estarán disponibles próximamente.')">⌘ <span>Conexiones</span></button>
-<button onclick="showInfo('Tu perfil estará disponible próximamente.')">◉ <span>Mi perfil</span></button>
-<button onclick="showInfo('Configuración próximamente.')">⚙ <span>Configuración</span></button>
-</nav>
-</aside>
-<main>
-<header>
-<strong>Centro de asistencia</strong>
-<span class="status">● SISTEMA EN BETA</span>
-</header>
-<section class="center">
-<div class="orb">J</div>
-<h1>J.A.R.V.I.S.</h1>
-<p class="description">Tu asistente personal inteligente.<br>¿En qué puedo ayudarte hoy?</p>
-<div class="chat">
-<input id="message" placeholder="Escribe un mensaje..." onkeydown="if(event.key==='Enter')sendMessage()">
-<button class="send" onclick="sendMessage()">Enviar</button>
-</div>
-<div id="answer"></div>
-<footer>J.A.R.V.I.S. · VERSIÓN BETA · EN DESARROLLO</footer>
+
+<section id="login">
+ <h1>J.A.R.V.I.S.</h1>
+ <p>Asistente personal inteligente</p>
+ <p class="small">Versión beta · En desarrollo</p>
+
+ <input id="email" type="email" placeholder="Correo electrónico">
+ <input id="password" type="password" placeholder="Contraseña">
+
+ <button id="register">Crear cuenta</button>
+ <button id="signIn">Iniciar sesión</button>
+ <p id="notice"></p>
 </section>
-</main>
+
+<div id="app">
+ <aside class="sidebar">
+  <h2>J.A.R.V.I.S.</h2>
+  <button data-page="Inicio">⌂ Inicio</button>
+  <button data-page="Historial">◷ Historial</button>
+  <button data-page="Conexiones">⌘ Conexiones</button>
+  <button data-page="Configuración">⚙ Configuración</button>
+  <button id="logout">Cerrar sesión</button>
+ </aside>
+
+ <main>
+  <div class="top">
+   <h2 id="pageTitle">Inicio</h2>
+   <span id="userEmail" class="small"></span>
+  </div>
+
+  <section class="panel" id="home">
+   <h2>Bienvenido a J.A.R.V.I.S.</h2>
+   <p>Tu asistente personal está preparado para ayudarte.</p>
+   <p class="small">Esta versión está en fase de pruebas.</p>
+  </section>
+
+  <section class="panel" id="chatPanel">
+   <h2>Asistente</h2>
+   <div id="chat">
+    <div class="message jarvis">
+     Hola. Soy J.A.R.V.I.S. La conexión con la inteligencia artificial todavía está en desarrollo.
+    </div>
+   </div>
+   <form id="messageForm">
+    <input id="chatInput" placeholder="Escribe un mensaje..." autocomplete="off">
+    <button type="submit">Enviar</button>
+   </form>
+  </section>
+
+  <section class="panel" id="otherPanel" hidden>
+   <h2 id="otherTitle"></h2>
+   <p id="otherText">Esta sección estará disponible próximamente.</p>
+  </section>
+ </main>
 </div>
+
 <script>
-function showInfo(text){document.getElementById('answer').textContent=text}
-function newChat(){document.getElementById('message').value='';showInfo('Nueva conversación preparada.')}
-function sendMessage(){
-const input=document.getElementById('message');
-const text=input.value.trim();
-if(!text)return;
-showInfo('Has escrito: '+text+'<br>La inteligencia artificial se conectará en el siguiente paso.');
-input.value='';
+const SUPABASE_URL = "PEGA_AQUI_TU_PROJECT_URL";
+const SUPABASE_KEY = "PEGA_AQUI_TU_PUBLISHABLE_KEY";
+
+const notice = document.getElementById("notice");
+const loginBox = document.getElementById("login");
+const app = document.getElementById("app");
+
+let client = null;
+
+if (
+ !SUPABASE_URL.startsWith("PEGA_") &&
+ !SUPABASE_KEY.startsWith("PEGA_") &&
+ window.supabase
+) {
+ client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+ );
+}
+
+function showMessage(message){
+ notice.textContent = message;
+}
+
+function showApp(user){
+ loginBox.style.display = "none";
+ app.style.display = "block";
+ document.getElementById("userEmail").textContent =
+  user.email || "";
+}
+
+document.getElementById("register").addEventListener("click", async()=>{
+ if(!client){
+  showMessage("Falta configurar la URL o la clave de Supabase.");
+  return;
+ }
+
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+
+ if(!email || password.length < 6){
+  showMessage("Escribe un correo y una contraseña de al menos 6 caracteres.");
+  return;
+ }
+
+ showMessage("Creando cuenta...");
+
+ const {data,error} = await client.auth.signUp({
+  email,password
+ });
+
+ if(error){
+  showMessage(error.message);
+ }else if(data.session){
+  showApp(data.user);
+ }else{
+  showMessage("Cuenta creada. Revisa tu correo para confirmar el registro.");
+ }
+});
+
+document.getElementById("signIn").addEventListener("click", async()=>{
+ if(!client){
+  showMessage("Falta configurar Supabase.");
+  return;
+ }
+
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+
+ showMessage("Iniciando sesión...");
+
+ const {data,error} = await client.auth.signInWithPassword({
+  email,password
+ });
+
+ if(error){
+  showMessage(error.message);
+ }else{
+  showApp(data.user);
+ }
+});
+
+document.getElementById("logout").addEventListener("click",async()=>{
+ if(client) await client.auth.signOut();
+ app.style.display = "none";
+ loginBox.style.display = "block";
+});
+
+document.querySelectorAll("[data-page]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const page = button.dataset.page;
+  document.getElementById("pageTitle").textContent = page;
+
+  const home = page === "Inicio";
+  document.getElementById("home").hidden = !home;
+  document.getElementById("chatPanel").hidden = !home;
+  document.getElementById("otherPanel").hidden = home;
+
+  if(!home){
+   document.getElementById("otherTitle").textContent = page;
+  }
+ });
+});
+
+document.getElementById("messageForm").addEventListener("submit",event=>{
+ event.preventDefault();
+ const input = document.getElementById("chatInput");
+ const value = input.value.trim();
+
+ if(!value) return;
+
+ const message = document.createElement("div");
+ message.className = "message user";
+ message.textContent = value;
+ document.getElementById("chat").appendChild(message);
+
+ const reply = document.createElement("div");
+ reply.className = "message jarvis";
+ reply.textContent = "He recibido tu mensaje. La inteligencia artificial se conectará en una próxima actualización.";
+ document.getElementById("chat").appendChild(reply);
+
+ input.value = "";
+ document.getElementById("chat").scrollTop =
+  document.getElementById("chat").scrollHeight;
+});
+
+async function checkSession(){
+ if(!client) return;
+ const {data} = await client.auth.getSession();
+ if(data.session) showApp(data.session.user);
+}
+
+if(client){
+ checkSession();
+ client.auth.onAuthStateChange((_event,session)=>{
+  if(session) showApp(session.user);
+ });
+}else{
+ showMessage("Configura la conexión con Supabase.");
 }
 </script>
+
 </body>
 </html>

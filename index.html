@@ -1,32 +1,77 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>J.A.R.V.I.S.</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #061225;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
-    h1 {
-      color: #39d9ff;
-      letter-spacing: 8px;
-    }
-    p { color: #b8cce0; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J.A.R.V.I.S. | Asistente personal</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050d1b;color:#eaf7ff;font-family:Arial,sans-serif}
+.app{display:flex;min-height:100vh}
+aside{width:245px;background:#09172a;border-right:1px solid #163653;padding:25px 18px}
+.logo{color:#39d9ff;font-size:23px;letter-spacing:4px;font-weight:bold}
+.sub{color:#718ca5;font-size:11px;margin-top:8px}
+.new{margin-top:35px;width:100%;padding:13px;background:#10304b;border:1px solid #167ba5;border-radius:9px;color:white;cursor:pointer}
+nav{margin-top:30px}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#a8bfd3;padding:14px 10px;border-radius:8px;cursor:pointer}
+nav button:hover,.new:hover{background:#123553}
+main{flex:1;padding:30px;display:flex;flex-direction:column;min-width:0}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #17334d;padding-bottom:20px}
+.status{color:#54e6b2;font-size:12px}
+.center{margin:auto;width:min(680px,100%);text-align:center}
+.orb{width:115px;height:115px;border:2px solid #28c9ff;border-radius:50%;margin:0 auto 28px;box-shadow:0 0 35px #087cb888,inset 0 0 25px #087cb866;display:grid;place-items:center;color:#55dcff;font-size:35px}
+h1{font-size:30px;letter-spacing:5px;color:#42d7ff}
+.description{color:#91a9bf;line-height:1.7}
+.chat{display:flex;gap:10px;margin-top:35px}
+input{flex:1;min-width:0;background:#0b1c30;border:1px solid #24506d;border-radius:10px;padding:16px;color:white;outline:none}
+.send{background:#087da9;border:0;border-radius:10px;color:white;padding:0 22px;cursor:pointer}
+#answer{margin-top:25px;text-align:left;color:#c5d9e8;line-height:1.6}
+footer{color:#536e85;text-align:center;font-size:11px;margin-top:30px}
+@media(max-width:650px){aside{width:75px;padding:20px 8px}.logo{font-size:12px;letter-spacing:1px}aside .sub,nav button span,.new span{display:none}main{padding:18px}}
+</style>
 </head>
 <body>
-  <main>
-    <h1>J.A.R.V.I.S.</h1>
-    <p>Asistente personal inteligente</p>
-    <p>Versión beta · En desarrollo</p>
-  </main>
+<div class="app">
+<aside>
+<div class="logo">J.A.R.V.I.S.</div>
+<div class="sub">PERSONAL AI SYSTEM</div>
+<button class="new" onclick="newChat()">＋ <span>Nueva conversación</span></button>
+<nav>
+<button onclick="newChat">⌂ <span>Inicio</span></button>
+<button onclick="showInfo('Tu historial aparecerá aquí cuando conectemos la base de datos.')">◷ <span>Historial</span></button>
+<button onclick="showInfo('Las conexiones estarán disponibles próximamente.')">⌘ <span>Conexiones</span></button>
+<button onclick="showInfo('Tu perfil estará disponible próximamente.')">◉ <span>Mi perfil</span></button>
+<button onclick="showInfo('Configuración próximamente.')">⚙ <span>Configuración</span></button>
+</nav>
+</aside>
+<main>
+<header>
+<strong>Centro de asistencia</strong>
+<span class="status">● SISTEMA EN BETA</span>
+</header>
+<section class="center">
+<div class="orb">J</div>
+<h1>J.A.R.V.I.S.</h1>
+<p class="description">Tu asistente personal inteligente.<br>¿En qué puedo ayudarte hoy?</p>
+<div class="chat">
+<input id="message" placeholder="Escribe un mensaje..." onkeydown="if(event.key==='Enter')sendMessage()">
+<button class="send" onclick="sendMessage()">Enviar</button>
+</div>
+<div id="answer"></div>
+<footer>J.A.R.V.I.S. · VERSIÓN BETA · EN DESARROLLO</footer>
+</section>
+</main>
+</div>
+<script>
+function showInfo(text){document.getElementById('answer').textContent=text}
+function newChat(){document.getElementById('message').value='';showInfo('Nueva conversación preparada.')}
+function sendMessage(){
+const input=document.getElementById('message');
+const text=input.value.trim();
+if(!text)return;
+showInfo('Has escrito: '+text+'<br>La inteligencia artificial se conectará en el siguiente paso.');
+input.value='';
+}
+</script>
 </body>
 </html>
